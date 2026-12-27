@@ -31,7 +31,9 @@ MAX_BYTES = 500 * 1024 * 1024  # refuse archives that unpack beyond this
 UA = "paper-math-skills/0.9 (one-off fetch for reading a paper)"
 
 
-DEADLINE_S = 300  # a whole download (plus at most one 60 s socket wait; DNS is not covered)
+DEADLINE_S = (
+    300  # a whole download (plus at most one 60 s socket wait; DNS is not covered)
+)
 
 
 class HttpsOnly(urllib.request.HTTPRedirectHandler):
@@ -103,18 +105,26 @@ def unpack_source(blob: bytes, src_dir: Path) -> list[str]:
 def fetch(arxiv_id: str, dest: Path) -> None:
     if not ID_RE.fullmatch(arxiv_id):
         sys.exit(f"Need a versioned arXiv ID such as 2402.03300v3, got {arxiv_id!r}")
-    if dest.exists() and any(dest.iterdir()):
+    existing = dest.exists()
+    if existing and any(dest.iterdir()):
         sys.exit(f"{dest} is not empty; use a new directory for each download")
     dest.mkdir(parents=True, exist_ok=True)
 
     try:
-        files = unpack_source(get(f"https://arxiv.org/e-print/{arxiv_id}"), dest / "src")
+        files = unpack_source(
+            get(f"https://arxiv.org/e-print/{arxiv_id}"), dest / "src"
+        )
         pdf = get(f"https://arxiv.org/pdf/{arxiv_id}")
         if pdf[:4] != b"%PDF":
             raise ValueError("arXiv did not return a PDF; refusing")
         (dest / "paper.pdf").write_bytes(pdf)
     except Exception:
-        shutil.rmtree(dest)  # leave no half-filled directory that blocks a retry
+        if existing:
+            (dest / "paper.pdf").unlink(missing_ok=True)
+            if (dest / "src").is_dir():
+                shutil.rmtree(dest / "src")
+        else:
+            shutil.rmtree(dest)
         raise
     if shutil.which("pdftotext"):
         try:
@@ -131,12 +141,17 @@ def fetch(arxiv_id: str, dest: Path) -> None:
 
     tex = sorted(f for f in files if f.endswith(".tex"))
     print(f"{arxiv_id} -> {dest}")
-    print(f"  TeX files: {', '.join(tex) if tex else 'none (no TeX source; use the PDF)'}")
-    print(f"  PDF text:  {'paper.txt' if (dest / 'paper.txt').exists() else 'not extracted'}")
+    print(
+        f"  TeX files: {', '.join(tex) if tex else 'none (no TeX source; use the PDF)'}"
+    )
+    print(
+        f"  PDF text:  {'paper.txt' if (dest / 'paper.txt').exists() else 'not extracted'}"
+    )
 
 
 def self_test() -> None:
     import tempfile
+    from unittest.mock import patch
 
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as tar:
@@ -153,11 +168,22 @@ def self_test() -> None:
         link.type, link.linkname = tarfile.SYMTYPE, "/etc/passwd"
         tar.addfile(link)
     with tempfile.TemporaryDirectory() as tmp:
+        destination = Path(tmp) / "existing"
+        destination.mkdir()
+        with patch(__name__ + ".get", side_effect=[b"source", OSError("offline")]):
+            try:
+                fetch("2402.03300v3", destination)
+            except OSError:
+                assert destination.is_dir() and not any(destination.iterdir())
+            else:
+                raise AssertionError("Expected failed PDF download")
         written = unpack_source(buf.getvalue(), Path(tmp) / "src")
         assert sorted(written) == ["main.tex", "sec/a.tex"], written
         assert not (Path(tmp) / "evil.tex").exists()
         assert not (Path(tmp) / "src" / "link.tex").exists()
-        single = unpack_source(gzip.compress(b"\\documentclass{article}"), Path(tmp) / "s2")
+        single = unpack_source(
+            gzip.compress(b"\\documentclass{article}"), Path(tmp) / "s2"
+        )
         assert single == ["main.tex"]
         assert unpack_source(b"%PDF-1.5 ...", Path(tmp) / "s3") == []
         inner = io.BytesIO()  # an xz tar inside the gzip must not be unpacked

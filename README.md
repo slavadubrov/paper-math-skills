@@ -1,5 +1,14 @@
 # paper-math-skills
 
+![Check an explanation against its source paper. Pinned paper, reading skill, review skill.](docs/workflow.svg)
+
+With [uv](https://docs.astral.sh/uv/) and Make, run these commands from the repository root. Python 3.14 is the default.
+
+```sh
+make setup
+uv run --locked python skills/_shared/fetch_arxiv.py --self-test
+```
+
 Two agent skills for the equations in AI and ML papers. They turn the method from
 the article series [Reading the Math in AI Papers](https://slavadubrov.com/blog/2026/11/03/reading-math-in-ai-papers/)
 into procedures written for Claude Code; other agents that load `SKILL.md`
