@@ -1,0 +1,11 @@
+[project]
+name = "paper-math-skills"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["ruff", "pyrefly", "skylos", "pytest"]
+
+[tool.uv]
+exclude-newer = "7 days"
