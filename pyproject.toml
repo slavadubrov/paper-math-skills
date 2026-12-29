@@ -1,11 +1,27 @@
+# Development tools only. The version of the plugin is in .claude-plugin/plugin.json.
 [project]
 name = "paper-math-skills"
-version = "0.1.0"
+version = "0"
 requires-python = ">=3.12"
 dependencies = []
 
 [dependency-groups]
-dev = ["ruff", "pyrefly", "skylos", "pytest"]
+dev = ["ruff", "pyrefly", "skylos"]
 
 [tool.uv]
 exclude-newer = "7 days"
+
+[tool.ruff]
+target-version = "py310" # the skills start the scripts with the reader's own python3
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.skylos]
+# Pyrefly checks the types here, and there is no pre-commit file.
+ignore = ["SKY-R101", "SKY-R104"]
+
+[tool.skylos.gate]
+max_high = 0
+max_quality = 100000 # complexity and style findings are advice
