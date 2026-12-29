@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="570" viewBox="0 0 840 570" role="img" preserveAspectRatio="xMidYMid meet" data-visual-system="byte-diagram-v2" data-theme="dark" aria-labelledby="paper-math-skills-evidence-title paper-math-skills-evidence-desc" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+<title id="paper-math-skills-evidence-title">check-paper-math tests each sentence of an explanation against the paper or against code</title><desc id="paper-math-skills-evidence-desc">An explanation of the DPO loss has four statements. The checker finds that sigma is the logistic function in the paper and not a standard deviation, so the first statement is wrong. It finds equation (7) in section 4. It runs the numeric check again and gets the same output. The last statement is stronger than the paper, which only says that its experiments suggest the weighting is important. The verdict is FAIL with one row for each defect.</desc>
+<style data-visual-system="byte-diagram-v2">* { animation: none !important; }</style>
+<defs><marker id="paper-math-skills-evidence-arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#EDF5F0"/></marker><marker id="paper-math-skills-evidence-arrow-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#FF6FB6"/></marker></defs>
+<rect width="840" height="570" rx="14" fill="#0C1210"/>
+<text x="32" y="48" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" fill="#EDF5F0">Every sentence of an explanation needs evidence in the paper or in code</text><text x="32" y="72" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#A8B8AF">An explanation of the DPO loss with two planted mistakes, checked against arXiv 2305.18290v3</text>
+<text x="32" y="112" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#EDF5F0">The explanation</text>
+<text x="486" y="112" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#EDF5F0">What check-paper-math does</text>
+<path d="M32 128h358l14 14v342h-372Z" fill="#141D19" stroke="#EDF5F0" stroke-width="1.5" stroke-linejoin="round"/><path d="M390 128v14h14" fill="none" stroke="#EDF5F0" stroke-width="1.5" stroke-linejoin="round"/><rect x="32" y="128" width="372" height="356" fill="none" stroke="none"/>
+<rect x="48" y="148" width="340" height="56" rx="8" fill="#2B1622" stroke="#FF6FB6" stroke-width="2.5"/>
+<text x="64" y="181" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">σ is a standard deviation.</text>
+<path d="M388 176H472" fill="none" stroke="#FF6FB6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="472" cy="176" r="3.5" fill="#FF6FB6"/>
+<text x="486" y="161" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">searches the paper’s text for a definition:</text><text x="486" y="180" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">“where σ is the logistic function”, §3</text>
+<path d="M487 195l10 10M497 195l-10 10" fill="none" stroke="#FF6FB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="506" y="204.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#FF6FB6">wrong</text>
+<rect x="48" y="236" width="340" height="56" rx="8" fill="#0C1210" stroke="#71D6A8" stroke-width="1.5"/>
+<text x="64" y="269" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">The loss is equation (7) in §4.</text>
+<path d="M388 264H472" fill="none" stroke="#71D6A8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="472" cy="264" r="3.5" fill="#71D6A8"/>
+<text x="486" y="249" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">reads the number in the PDF, because the</text><text x="486" y="268" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">TeX source has only labels</text>
+<path d="M487.5 289l3.6 4.5l6.3 -9" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="506" y="292.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#71D6A8">found</text>
+<rect x="48" y="324" width="340" height="56" rx="8" fill="#0C1210" stroke="#71D6A8" stroke-width="1.5"/>
+<text x="64" y="348" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">Loss of the three pairs:</text>
+<text x="64" y="367" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#EDF5F0">0.29   1.39   0.69</text>
+<path d="M388 352H472" fill="none" stroke="#71D6A8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="472" cy="352" r="3.5" fill="#71D6A8"/>
+<text x="486" y="337" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">checks the code with vet_block.py, runs it</text><text x="486" y="356" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">again and compares the output</text>
+<path d="M487.5 377l3.6 4.5l6.3 -9" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="506" y="380.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#71D6A8">same output</text>
+<rect x="48" y="412" width="340" height="56" rx="8" fill="#2B1622" stroke="#FF6FB6" stroke-width="2.5"/>
+<text x="64" y="436" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">The paper proves that training needs</text>
+<text x="64" y="455" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">the weight in the gradient.</text>
+<path d="M388 440H472" fill="none" stroke="#FF6FB6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="472" cy="440" r="3.5" fill="#FF6FB6"/>
+<text x="486" y="425" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">compares the claim with the paper’s words:</text><text x="486" y="444" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">“Our experiments suggest the importance …”</text>
+<path d="M487 459l10 10M497 459l-10 10" fill="none" stroke="#FF6FB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="506" y="468.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#FF6FB6">stronger than the paper</text>
+<text x="32" y="522" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#EDF5F0">Verdict: FAIL, with one row for each defect: the passage, the evidence and the correction.</text>
+<text x="32" y="544" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#A8B8AF">PASS needs an explanation without a wrong, unverifiable or missing item.</text>
+</svg>
